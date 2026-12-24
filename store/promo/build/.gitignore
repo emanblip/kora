@@ -1,0 +1,7 @@
+# Generated audio, frames and test renders (rebuild with build_audio.sh + render.mjs)
+*.wav
+*.mp3
+frames/
+stills/
+thumbs/
+seg/

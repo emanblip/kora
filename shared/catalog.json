@@ -1,0 +1,356 @@
+{
+  "defaultOrder": [
+    "kilo",
+    "google",
+    "groq",
+    "cerebras",
+    "ovh",
+    "openrouter",
+    "mistral",
+    "pollinations",
+    "apiaifree"
+  ],
+  "providers": [
+    {
+      "id": "kilo",
+      "name": "Kilo Gateway",
+      "shortName": "Kilo",
+      "mark": "K",
+      "accent": "#6A4CFF",
+      "keyless": true,
+      "description": "Anonymous access to a rotating pool of free open models.",
+      "limit": "200 requests/hour · no key needed",
+      "limitShort": "200 req/hr",
+      "infoUrl": "https://kilo.ai/gateway",
+      "privacy": "Upstream free providers may log prompts to improve their services.",
+      "baseUrl": "https://ai-gateway.kilo.ai/api/v1",
+      "autoCount": 1,
+      "models": [
+        {
+          "id": "kilo-auto/free",
+          "name": "Auto Free",
+          "desc": "Kora's default. Kilo picks an available free model for each request.",
+          "context": "256K"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "name": "Nemotron 3 Ultra",
+          "desc": "A large 550B reasoning model from NVIDIA.",
+          "context": "1M"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "name": "Nemotron 3.5 Super VL",
+          "desc": "NVIDIA's multimodal model for text and images.",
+          "context": "1M"
+        },
+        {
+          "id": "prime-intellect/intellect-4:free",
+          "name": "INTELLECT-4",
+          "desc": "Prime Intellect's open reasoning model.",
+          "context": "1M"
+        },
+        {
+          "id": "recursive/flint-v1.1:free",
+          "name": "Flint 1.1",
+          "desc": "Balanced open model for everyday questions.",
+          "context": "262K"
+        },
+        {
+          "id": "upstage/solar-mini-4-5-free",
+          "name": "Solar Mini 4.5",
+          "desc": "Compact, fast and dependable.",
+          "context": "524K"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "name": "Nemotron 3.5 Lightning",
+          "desc": "Low-latency NVIDIA model for quick replies.",
+          "context": "1M"
+        },
+        {
+          "id": "liquid/lfm-3-1.7b:free",
+          "name": "LFM3 1.7B",
+          "desc": "A tiny model for very fast, short answers.",
+          "context": "262K"
+        }
+      ]
+    },
+    {
+      "id": "ovh",
+      "name": "OVHcloud AI Endpoints",
+      "shortName": "OVHcloud",
+      "mark": "O",
+      "accent": "#0B63E5",
+      "keyless": true,
+      "description": "European-hosted open models with a small anonymous allowance.",
+      "limit": "2 requests/minute per model · no key needed",
+      "limitShort": "2 req/min",
+      "infoUrl": "https://endpoints.ai.cloud.ovh.com/",
+      "privacy": "Hosted in the EU. Anonymous, best-effort tier.",
+      "baseUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "autoCount": 1,
+      "models": [
+        {
+          "id": "gpt-oss-120b",
+          "name": "GPT-OSS 120B",
+          "desc": "Strong open-weight reasoning from OpenAI.",
+          "context": "131K"
+        },
+        {
+          "id": "gpt-oss-20b",
+          "name": "GPT-OSS 20B",
+          "desc": "Lighter GPT-OSS for quicker answers.",
+          "context": "131K"
+        },
+        {
+          "id": "Qwen3.8-27B",
+          "name": "Qwen3.8 27B",
+          "desc": "Capable general-purpose Qwen model.",
+          "context": "262K"
+        },
+        {
+          "id": "DeepSeek-V4.1-Flash-1017",
+          "name": "DeepSeek V4.1 Flash",
+          "desc": "Fast reasoning with a very large context.",
+          "context": "1M"
+        }
+      ]
+    },
+    {
+      "id": "pollinations",
+      "name": "Pollinations",
+      "shortName": "Pollinations",
+      "mark": "P",
+      "accent": "#138A5B",
+      "keyless": true,
+      "description": "One fast free model, no signup and no key.",
+      "limit": "1 reply / 45s · 100/day · no key needed",
+      "limitShort": "100/day",
+      "infoUrl": "https://pollinations.ai",
+      "privacy": "Anonymous and rate-limited. One request at a time per network.",
+      "baseUrl": "https://text.pollinations.ai/v1",
+      "autoCount": 1,
+      "models": [
+        {
+          "id": "openai-fast",
+          "name": "OpenAI Fast",
+          "desc": "Nemotron 3.5 Lightning, tuned for quick answers.",
+          "context": "16K chars"
+        }
+      ]
+    },
+    {
+      "id": "apiaifree",
+      "name": "ApiAiFree",
+      "shortName": "ApiAiFree",
+      "mark": "A",
+      "accent": "#7C3AED",
+      "keyless": true,
+      "description": "A keyless 35B chat model with a generous daily cap.",
+      "limit": "10,000 requests/day · no key needed",
+      "limitShort": "10K/day",
+      "infoUrl": "https://apiaifree.com",
+      "privacy": "Anonymous, best-effort free endpoint.",
+      "baseUrl": "https://api.apiaifree.com/v1",
+      "autoCount": 1,
+      "models": [
+        {
+          "id": "free-ai",
+          "name": "Free AI",
+          "desc": "A capable 35B open model, free every day.",
+          "context": null
+        }
+      ]
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "shortName": "Groq",
+      "mark": "G",
+      "accent": "#F04E37",
+      "keyless": false,
+      "description": "Very fast inference. Add a free Groq key to unlock it.",
+      "limit": "Free tier · 30 req/min · 1,000 req/day",
+      "limitShort": "1,000 req/day",
+      "signupUrl": "https://console.groq.com/keys",
+      "keyHint": "gsk_...",
+      "keyHelp": "Create a free API key in Groq Console.",
+      "privacy": "Your key is passed through the relay to Groq and never stored.",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "autoCount": 2,
+      "refreshable": true,
+      "models": [
+        {
+          "id": "openai/gpt-oss-120b",
+          "name": "GPT-OSS 120B",
+          "desc": "Groq's fast free flagship.",
+          "context": "131K"
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "name": "GPT-OSS 20B",
+          "desc": "Lighter GPT-OSS at very low latency.",
+          "context": "131K"
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "name": "Qwen3.8 27B",
+          "desc": "Strong multilingual open model.",
+          "context": "262K"
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google AI Studio",
+      "shortName": "Gemini",
+      "mark": "G",
+      "accent": "#2F6FEB",
+      "keyless": false,
+      "description": "Gemini's free tier. Add your own AI Studio key.",
+      "limit": "Free tier · daily limits per model",
+      "limitShort": "Free tier",
+      "signupUrl": "https://aistudio.google.com/apikey",
+      "keyHint": "AIza...",
+      "keyHelp": "Get a free Gemini API key in Google AI Studio.",
+      "privacy": "Your key is passed through the relay to Google and never stored.",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "autoCount": 2,
+      "refreshable": true,
+      "models": [
+        {
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "desc": "Google's newest free Flash model.",
+          "context": "1M",
+          "vision": true
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "desc": "Fast, capable all-rounder.",
+          "context": "1M",
+          "vision": true
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "name": "Gemini 3.5 Flash-Lite",
+          "desc": "Lightweight and quick.",
+          "context": "1M",
+          "vision": true
+        },
+        {
+          "id": "gemini-3.1-flash-lite",
+          "name": "Gemini 3.1 Flash-Lite",
+          "desc": "Reliable free fallback.",
+          "context": "1M",
+          "vision": true
+        },
+        {
+          "id": "gemini-2.5-flash-lite",
+          "name": "Gemini 2.5 Flash-Lite",
+          "desc": "Older free model, still useful.",
+          "context": "1M",
+          "vision": true
+        }
+      ]
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "shortName": "OpenRouter",
+      "mark": "R",
+      "accent": "#5752D1",
+      "keyless": false,
+      "description": "One key, many free models. Add it to unlock the pool.",
+      "limit": "Free models · 50 requests/day",
+      "limitShort": "50 req/day",
+      "signupUrl": "https://openrouter.ai/settings/keys",
+      "keyHint": "sk-or-...",
+      "keyHelp": "Create a free OpenRouter API key.",
+      "privacy": "Your key is passed through the relay to OpenRouter and never stored.",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "autoCount": 1,
+      "refreshable": true,
+      "models": [
+        {
+          "id": "openrouter/free",
+          "name": "OpenRouter Free",
+          "desc": "Routes across OpenRouter's free models automatically.",
+          "context": "200K"
+        }
+      ]
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "shortName": "Cerebras",
+      "mark": "C",
+      "accent": "#C2660A",
+      "keyless": false,
+      "description": "Fast open-model inference. Add a free Cerebras key.",
+      "limit": "Free tier · 5 req/min on gpt-oss-120b",
+      "limitShort": "Free tier",
+      "signupUrl": "https://cloud.cerebras.ai/",
+      "keyHint": "csk-...",
+      "keyHelp": "Create a free API key in Cerebras Cloud.",
+      "privacy": "Your key is passed through the relay to Cerebras and never stored.",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "autoCount": 2,
+      "refreshable": true,
+      "models": [
+        {
+          "id": "gpt-oss-120b",
+          "name": "GPT-OSS 120B",
+          "desc": "Ultra-fast inference on Cerebras.",
+          "context": "131K"
+        },
+        {
+          "id": "qwen-3.8-27b",
+          "name": "Qwen3.8 27B",
+          "desc": "High-throughput Qwen model.",
+          "context": "262K"
+        },
+        {
+          "id": "inkling-2-small",
+          "name": "Inkling 2 Small",
+          "desc": "Small, quick reasoning model.",
+          "context": null
+        }
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "shortName": "Mistral",
+      "mark": "M",
+      "accent": "#D9531E",
+      "keyless": false,
+      "description": "Mistral's free experiment tier with your own key.",
+      "limit": "Free experiment tier · limits apply",
+      "limitShort": "Free tier",
+      "signupUrl": "https://console.mistral.ai/api-keys",
+      "keyHint": "Your Mistral API key",
+      "keyHelp": "Create a Mistral API key in La Plateforme.",
+      "privacy": "Your key is passed through the relay to Mistral and never stored.",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "autoCount": 1,
+      "refreshable": true,
+      "models": [
+        {
+          "id": "mistral-small-latest",
+          "name": "Mistral Small",
+          "desc": "Efficient European all-rounder.",
+          "context": "128K"
+        },
+        {
+          "id": "open-mistral-nemo",
+          "name": "Mistral Nemo",
+          "desc": "Open-weight multilingual model.",
+          "context": "128K"
+        }
+      ]
+    }
+  ]
+}

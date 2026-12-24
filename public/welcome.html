@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kora — Free AI chat that builds real websites</title>
+  <meta name="description" content="Kora is free AI chat with a live website preview. Ask for a site, see it appear, and share the link. No account. No trackers. Chats stay on your device.">
+  <meta property="og:title" content="Kora — Free AI chat that builds real websites">
+  <meta property="og:description" content="Say “idk make a website” and watch a real page appear. Free, no account, no setup.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F3EFE6">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    :root {
+      --bg: #F3EFE6;
+      --surface: #FFFDF8;
+      --ink: #23211C;
+      --ink2: #4B463E;
+      --muted: #71695C;
+      --line: rgba(35, 33, 28, 0.14);
+      --line-strong: rgba(35, 33, 28, 0.24);
+      --orange: #FF5C2B;
+      --lime: #D8F36B;
+      --blue: #2F6FEB;
+      --green: #1B7448;
+      --shadow-sm: 0 6px 20px rgba(35, 33, 28, 0.08);
+      --shadow-md: 0 18px 50px rgba(35, 33, 28, 0.13);
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header.site {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 12px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-size: 18px; box-shadow: var(--shadow-sm); }
+    .brand em { color: var(--orange); font-style: normal; }
+    .site-nav { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; color: var(--ink2); }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { color: var(--ink); }
+    .nav-cta { padding: 9px 15px; border-radius: 999px; background: var(--ink); color: #F7F2E8 !important; font-weight: 700; }
+    .nav-cta:hover { background: #3a352d; }
+    .hero { padding: 40px 0 56px; display: grid; gap: 40px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--ink2); box-shadow: var(--shadow-sm); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(27, 116, 72, 0.15); }
+    h1 { margin: 18px 0 16px; font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 7.5vw, 76px); line-height: 1.02; letter-spacing: -0.035em; }
+    h1 em { color: var(--orange); font-style: italic; }
+    .lede { margin: 0 0 26px; max-width: 560px; font-size: clamp(17px, 2vw, 20px); color: var(--ink2); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 750; font-size: 15px; transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
+    .btn-primary { background: var(--ink); color: #F7F2E8; box-shadow: var(--shadow-md); }
+    .btn-primary span { color: var(--lime); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); box-shadow: var(--shadow-sm); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--ink); }
+    .trust-row { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--muted); }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-row b { color: var(--ink2); }
+
+    .demo { position: relative; }
+    .demo-card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 26px; padding: 14px; box-shadow: var(--shadow-md); transform: rotate(-1deg); }
+    .demo-window { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #F7F2E8; }
+    .demo-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #ECE6DA; border-bottom: 1px solid var(--line); font-size: 11.5px; font-weight: 700; color: var(--ink2); }
+    .demo-dots { display: inline-flex; gap: 4px; }
+    .demo-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: var(--orange); }
+    .demo-dots i:nth-child(2) { background: #E8B64A; }
+    .demo-dots i:nth-child(3) { background: var(--green); }
+    .demo-live { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: #DCF2E2; color: var(--green); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .demo-chat { padding: 16px; display: grid; gap: 12px; }
+    .bubble-user { justify-self: end; max-width: 82%; padding: 11px 15px; border-radius: 18px 18px 5px 18px; background: var(--ink); color: #F7F2E8; font-weight: 650; font-size: 15px; }
+    .bubble-user small { display: block; margin-bottom: 2px; color: var(--lime); font-size: 10px; letter-spacing: 0.08em; }
+    .bubble-ai { font-size: 13px; color: var(--ink2); }
+    .preview-box { border: 1px solid var(--line-strong); border-radius: 15px; overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
+    .preview-top { display: flex; align-items: center; gap: 6px; padding: 7px 10px; font-size: 10.5px; color: var(--muted); border-bottom: 1px solid var(--line); background: #FBF8F2; }
+    .site-shot { padding: 22px 20px 24px; background: linear-gradient(135deg, #FFF8EC 0%, #FFE9D9 100%); }
+    .shot-pill { display: inline-block; padding: 4px 9px; border-radius: 999px; background: #23211C; color: var(--lime); font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .site-shot h3 { margin: 10px 0 6px; font-family: var(--serif); font-size: clamp(26px, 4vw, 36px); line-height: 1.05; letter-spacing: -0.02em; }
+    .site-shot p { margin: 0 0 14px; max-width: 330px; font-size: 12.5px; color: var(--ink2); }
+    .shot-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .shot-cards span { height: 46px; border-radius: 10px; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(35, 33, 28, 0.1); }
+    .shot-btn { display: inline-block; padding: 8px 13px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 11px; font-weight: 750; text-decoration: none; }
+    .demo-chips { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: #F7F2E8; font-size: 11.5px; font-weight: 700; box-shadow: var(--shadow-md); }
+    .demo-chips b { color: var(--lime); }
+    .chip-one { top: -16px; right: 10px; transform: rotate(2deg); }
+    .chip-two { bottom: -16px; left: -6px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); transform: rotate(-2deg); }
+    .skeleton { height: 12px; border-radius: 999px; background: linear-gradient(90deg, #efe9de 0%, #faf6ee 50%, #efe9de 100%); background-size: 200% 100%; animation: shimmer 1.8s linear infinite; }
+    .skeleton.short { width: 62%; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .shine { animation: floaty 5s ease-in-out infinite; }
+    @keyframes floaty { 50% { transform: translateY(-5px); } }
+
+    section { padding: 56px 0; }
+    .section-kicker { display: block; margin-bottom: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); }
+    h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4.5vw, 46px); line-height: 1.08; letter-spacing: -0.025em; }
+    .section-lede { margin: 0 0 28px; max-width: 600px; color: var(--ink2); font-size: 16.5px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px; box-shadow: var(--shadow-sm); }
+    .feature-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 19px; margin-bottom: 14px; }
+    .tone-orange { background: #FFE2D5; }
+    .tone-lime { background: #ECF9BE; }
+    .tone-blue { background: #E3EBFF; }
+    .tone-green { background: #DCF2E2; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.01em; }
+    .feature p { margin: 0; color: var(--ink2); font-size: 14px; }
+    .steps { display: grid; gap: 12px; counter-reset: step; }
+    .step { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .step-num { flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+    .step strong { display: block; font-size: 16px; margin-bottom: 2px; }
+    .step span { color: var(--ink2); font-size: 14px; }
+    .privacy-band { background: var(--ink); color: #F4EFE6; border-radius: 28px; padding: clamp(26px, 5vw, 46px); display: grid; gap: 22px; }
+    .privacy-band h2 { color: #F4EFE6; }
+    .privacy-band p { margin: 0; color: rgba(244, 239, 230, 0.78); max-width: 620px; }
+    .privacy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; padding: 0; margin: 0; list-style: none; }
+    .privacy-list li { padding: 14px 16px; border-radius: 15px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 13.5px; color: #F4EFE6; }
+    .privacy-list li b { display: block; color: var(--lime); margin-bottom: 3px; }
+    .privacy-band a { color: var(--lime); }
+    .final-cta { text-align: center; padding: 62px 0 70px; }
+    .final-cta p { margin: 12px auto 24px; max-width: 520px; color: var(--ink2); }
+    footer.site { border-top: 1px solid var(--line); padding: 26px 0 40px; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .footer-links a { text-decoration: none; font-weight: 650; color: var(--ink2); }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1.05fr 0.95fr; gap: 54px; padding: 58px 0 76px; }
+      .demo-card { transform: rotate(1.2deg); }
+      .how-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: start; }
+    }
+    @media (max-width: 640px) {
+      .site-nav a:not(.nav-cta) { display: none; }
+      .wrap { width: min(1120px, calc(100% - 28px)); }
+      .chip-one { top: -12px; right: 2px; }
+      .chip-two { left: 2px; bottom: -14px; }
+      .step { padding: 15px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/" aria-label="Kora home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>kora<em>.</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="/privacy">Privacy</a>
+        <a class="nav-cta" href="/">Open Kora</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Kora introduction">
+        <div>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Free AI · No account · No setup</span>
+          <h1>Say it.<br>See it. <em>Share it.</em></h1>
+          <p class="lede">Kora turns a simple request into a real, working website. Type “idk make a website” and a live preview appears. Ask for changes in plain words.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/">Open Kora — it’s free <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <div class="trust-row">
+            <span><b>4</b> free AI sources</span>
+            <span><b>0</b> accounts</span>
+            <span><b>0</b> trackers</span>
+            <span>Chats stay on your device</span>
+          </div>
+        </div>
+
+        <div class="demo shine" aria-label="Example: Kora builds a website from one line">
+          <div class="demo-card">
+            <div class="demo-window">
+              <div class="demo-bar">
+                <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Agent preview</span>
+                <span class="demo-live"><span class="dot" style="width:5px;height:5px;box-shadow:none;background:currentColor"></span> Live</span>
+              </div>
+              <div class="demo-chat">
+                <div class="bubble-user"><small>YOU</small>idk make a website</div>
+                <div class="bubble-ai">Here’s a small site for a neighborhood plant swap.</div>
+                <div class="preview-box">
+                  <div class="preview-top">🌿 Plant Swap · Live preview</div>
+                  <div class="site-shot">
+                    <span class="shot-pill">This Saturday</span>
+                    <h3>Bring a plant.<br>Take a plant.</h3>
+                    <p>Trade cuttings, share tips, and meet neighbors in the park. Free to join.</p>
+                    <a class="shot-btn" href="/">Save my spot</a>
+                    <div class="shot-cards" aria-hidden="true"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <div aria-hidden="true">
+                  <div class="skeleton" style="width:78%;margin-bottom:7px"></div>
+                  <div class="skeleton short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="demo-chips chip-one">Agent <b>on</b></span>
+          <span class="demo-chips chip-two">Live preview · <b>0.9s</b></span>
+        </div>
+      </section>
+
+      <section id="features" aria-labelledby="features-title">
+        <span class="section-kicker">What it does</span>
+        <h2 id="features-title">More than a chat box.</h2>
+        <p class="section-lede">Kora is a small studio, a chat app, and a free AI pool in one place. It works straight from your browser or home screen.</p>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon tone-orange" aria-hidden="true">✳</div>
+            <h3>Real websites, live</h3>
+            <p>Agent mode builds one-file sites and apps. See the page, open it full screen, view the code, copy it, download it, or share a link.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon tone-blue" aria-hidden="true">⚡</div>
+            <h3>Free AI that keeps going</h3>
+            <p>Four no-key sources sit behind one calm chat. When one is busy or limited, Kora moves to the next one and tells you which model answered.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon tone-green" aria-hidden="true">◫</div>
+            <h3>Show, don’t type</h3>
+            <p>Attach a screenshot or text file. Vision models read the image, and Agent mode can rebuild a page to match your screenshot.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon tone-lime" aria-hidden="true">✦</div>
+            <h3>One-tap starts</h3>
+            <p>Portfolio, cafe landing page, quiz app, budget tracker, or “Surprise me”. Pick a card and watch a working page appear in seconds.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon tone-orange" aria-hidden="true">♪</div>
+            <h3>Talk or type</h3>
+            <p>Use the mic to add words with your voice. On Android, share text from other apps straight into Kora.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon tone-blue" aria-hidden="true">⬇</div>
+            <h3>Share a chat</h3>
+            <p>Copy the whole chat as text or save a clean image card to send to a friend. Back up your chats and settings in one file.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="how" aria-labelledby="how-title">
+        <div class="how-grid">
+          <div>
+            <span class="section-kicker">How it works</span>
+            <h2 id="how-title">From “idk” to a live page in three steps.</h2>
+            <p class="section-lede">No setup. No card. Open Kora and type in your own words.</p>
+            <a class="btn btn-primary" href="/">Try it now <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div><strong>Ask for anything</strong><span>“Make a portfolio.” “A quiz about space.” “Fix this screenshot.” Plain words are enough.</span></div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div><strong>Watch the page appear</strong><span>Agent mode writes one complete page and shows it in a safe live preview. Change it with follow-ups like “rounder corners” or “more modern”.</span></div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div><strong>Share your work</strong><span>Publish the page to a short public link with a small “Made with Kora” note. The link stops working after 30 days, or you can delete it now.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Privacy">
+        <div class="privacy-band">
+          <div>
+            <span class="section-kicker" style="color:#D8F36B">Private by default</span>
+            <h2>Your chats stay on your device.</h2>
+            <p>Kora has no account and no trackers. Chats, settings, and optional free keys live in your browser. We only store a page when you choose to share it.</p>
+          </div>
+          <ul class="privacy-list">
+            <li><b>No account, no email</b>Open the site and start talking. Nothing to sign up for.</li>
+            <li><b>Local chats</b>History, theme, and keys stay in this browser. Export them whenever you want.</li>
+            <li><b>Safe previews</b>Generated pages run in a locked sandbox. They cannot read Kora or your keys.</li>
+            <li><b>Your call to share</b>Public page links use a random address, expire, and can be deleted.</li>
+          </ul>
+          <p><a href="/privacy">Read the plain-English privacy page →</a></p>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-label="Start">
+        <span class="section-kicker">No setup</span>
+        <h2>Make something real.<br>Just say it.</h2>
+        <p>Free AI, a live preview, and a link to share. Open Kora and give it one line.</p>
+        <a class="btn btn-primary" href="/">Open Kora — it’s free <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="footer-row">
+        <span>Kora — free AI chat and website builder. Built to be calm.</span>
+        <div class="footer-links">
+          <a href="/">Open app</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/license">MIT license</a>
+          <!--repo-start--><a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">Source code</a><!--repo-end-->
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

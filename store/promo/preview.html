@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kora — 30-second promo film</title>
+<meta name="description" content="Watch the 30-second Kora promo film: Say it. See it. Share it. Vertical 1080 × 1920, voiceover and original music.">
+<meta name="theme-color" content="#1E1C18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F3EFE6'/%3E%3Cpath d='M32 12c1.7 11.4 8.6 18.3 20 20-11.4 1.7-18.3 8.6-20 20-1.7-11.4-8.6-18.3-20-20 11.4-1.7 18.3-8.6 20-20Z' fill='%231E1C18'/%3E%3Ccircle cx='45' cy='20' r='5' fill='%23FF5A2A'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; font-display: swap; }
+
+  :root {
+    --cream: #F3EFE6;
+    --surface: #FFFDF8;
+    --ink: #1E1C18;
+    --orange: #FF5A2A;
+    --lime: #D8F36B;
+    --muted: #A9A294;
+    --line: rgba(243, 239, 230, 0.11);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'DM Sans', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
+  body {
+    margin: 0; background: var(--ink); color: var(--cream); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; overflow-x: clip;
+    line-height: 1.5;
+  }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+  a { color: inherit; }
+  svg { display: block; }
+
+  /* ---------- ambient backdrop ---------- */
+  .bg {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background:
+      radial-gradient(900px 620px at 82% -6%, rgba(255, 90, 42, 0.24), transparent 62%),
+      radial-gradient(900px 720px at -5% 100%, rgba(216, 243, 107, 0.15), transparent 62%),
+      var(--ink);
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(10px); animation: drift 18s ease-in-out infinite alternate; }
+  .orb-a { width: 520px; height: 520px; left: -160px; top: 6%; background: radial-gradient(circle, rgba(216, 243, 107, 0.2), transparent 68%); }
+  .orb-b { width: 640px; height: 640px; right: -220px; top: 30%; background: radial-gradient(circle, rgba(255, 90, 42, 0.22), transparent 68%); animation-duration: 24s; animation-direction: alternate-reverse; }
+  .grid-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(243, 239, 230, 0.085) 2px, transparent 2.5px);
+    background-size: 46px 46px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 34%, transparent 66%, rgba(0, 0, 0, 0.75));
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 34%, transparent 66%, rgba(0, 0, 0, 0.75));
+  }
+  @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(44px, -34px, 0) scale(1.08); } }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 13px clamp(16px, 4vw, 48px);
+    background: rgba(30, 28, 24, 0.74); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(243, 239, 230, 0.08);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+  .mark { position: relative; width: 38px; height: 38px; border-radius: 12px; background: var(--cream); color: var(--ink); display: grid; place-items: center; flex: none; }
+  .mark svg { width: 22px; height: 22px; }
+  .mark i { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+  .word { font-family: var(--serif); font-weight: 700; font-size: 29px; letter-spacing: -0.04em; line-height: 1; }
+  .word b { color: var(--orange); font-weight: 700; }
+  .bar-right { display: flex; align-items: center; gap: 16px; }
+  .bar-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 620px) { .bar-tag { display: none; } }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 50px; padding: 0 24px; border-radius: 999px; border: 0; cursor: pointer;
+    font: 800 15px/1 var(--sans); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn-lime { background: var(--lime); color: var(--ink); box-shadow: 0 10px 26px rgba(216, 243, 107, 0.18); }
+  .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(216, 243, 107, 0.28); }
+  .btn-ghost { background: rgba(243, 239, 230, 0.06); color: var(--cream); border: 1px solid rgba(243, 239, 230, 0.22); }
+  .btn-ghost:hover { background: rgba(243, 239, 230, 0.11); transform: translateY(-2px); }
+  .btn-sm { min-height: 40px; padding: 0 17px; font-size: 13px; gap: 7px; }
+  .btn-sm svg { width: 15px; height: 15px; }
+  .btn:active { transform: translateY(0) scale(0.98); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px); align-items: center;
+    max-width: 1180px; margin: 0 auto;
+    padding: clamp(20px, 4vw, 54px) clamp(16px, 4vw, 48px) clamp(26px, 4vw, 48px);
+  }
+  .player-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 18px; }
+    .copy { max-width: 640px; margin: 0 auto; width: 100%; }
+  }
+
+  /* ---------- player ---------- */
+  .player-wrap { position: relative; width: min(336px, 82vw); }
+  .halo {
+    position: absolute; inset: -13%; z-index: 0; border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 90, 42, 0.32), rgba(216, 243, 107, 0.12) 46%, transparent 70%);
+    filter: blur(26px);
+  }
+  .ring { position: absolute; border-radius: 50%; z-index: 1; pointer-events: none; }
+  .ring-a { inset: -6% -7%; border: 1px dashed rgba(243, 239, 230, 0.2); animation: spin 52s linear infinite; }
+  .ring-b { inset: -11% -10%; border: 1px solid rgba(243, 239, 230, 0.07); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spark {
+    position: absolute; z-index: 3; font-family: var(--serif); line-height: 1; pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); animation: bob 5.5s ease-in-out infinite;
+  }
+  .sp-a { left: 0; top: 4%; font-size: 32px; color: var(--lime); }
+  .sp-b { right: 0; bottom: 11%; font-size: 22px; color: var(--orange); animation-delay: -2.4s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-10px) rotate(7deg); } }
+
+  .phone-frame {
+    position: relative; z-index: 2; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden;
+    background: #000; box-shadow: 0 44px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(243, 239, 230, 0.16), 0 0 0 8px rgba(243, 239, 230, 0.035);
+  }
+  video { width: 100%; height: 100%; display: block; object-fit: cover; background: #000; }
+  .bigplay {
+    position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: linear-gradient(180deg, rgba(20, 18, 14, 0.05) 35%, rgba(20, 18, 14, 0.6) 100%);
+    color: var(--cream); transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+  .bigplay.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .bigplay-icon {
+    width: 88px; height: 88px; border-radius: 50%; background: var(--lime); color: var(--ink);
+    display: grid; place-items: center; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 0 10px rgba(216, 243, 107, 0.18);
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+  }
+  .bigplay:hover .bigplay-icon { transform: scale(1.07); box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55), 0 0 0 14px rgba(216, 243, 107, 0.2); }
+  .bigplay-icon svg { width: 32px; height: 32px; margin-left: 4px; }
+  .bigplay-label {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase;
+    padding: 9px 15px; border-radius: 999px; background: rgba(20, 18, 14, 0.74); border: 1px solid rgba(243, 239, 230, 0.2);
+  }
+  .now { position: relative; width: min(336px, 82vw); display: flex; align-items: center; gap: 8px; padding-bottom: 11px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .now-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(216, 243, 107, 0.16); flex: none; }
+  .now-chapter { color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.02em; }
+  .now-time { margin-left: auto; flex: none; font-variant-numeric: tabular-nums; }
+  .now-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 999px; background: rgba(243, 239, 230, 0.13); overflow: hidden; }
+  .now-bar b { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--lime)); }
+
+  /* ---------- hero copy ---------- */
+  .copy { max-width: 580px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lime); }
+  .eyebrow svg { width: 14px; height: 14px; flex: none; }
+  h1 {
+    margin: 0 0 18px; font-family: var(--serif); font-weight: 600;
+    font-size: clamp(42px, 6.4vw, 82px); line-height: 0.94; letter-spacing: -0.045em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: var(--lime); }
+  .lede { margin: 0 0 18px; max-width: 50ch; font-size: clamp(15px, 1.35vw, 17px); line-height: 1.64; color: #D8D2C6; }
+  .lede b { color: var(--cream); font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 24px; padding: 0; }
+  .chips li { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(243, 239, 230, 0.16); background: rgba(255, 255, 255, 0.04); font-size: 12px; font-weight: 700; color: #EDE7DA; white-space: nowrap; }
+  .chips li i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); flex: none; }
+  .chips li:nth-child(2n) i { background: var(--orange); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+  .hint { margin: 0; max-width: 44ch; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+  /* ---------- stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) clamp(12px, 3vw, 30px); }
+  .stat { padding: 18px 18px 15px; border-radius: 20px; background: rgba(243, 239, 230, 0.045); border: 1px solid var(--line); }
+  .stat b { display: block; margin-bottom: 7px; font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 2.6vw, 33px); line-height: 1; letter-spacing: -0.03em; color: var(--cream); }
+  .stat span { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); line-height: 1.35; }
+  @media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- sections ---------- */
+  .block { max-width: 1180px; margin: 0 auto; padding: clamp(30px, 4.4vw, 58px) clamp(16px, 4vw, 48px); }
+  .sec-head { max-width: 660px; margin-bottom: 24px; }
+  .sec-head h2 { margin: 0 0 10px; font-family: var(--serif); font-weight: 600; font-size: clamp(31px, 3.8vw, 52px); line-height: 0.98; letter-spacing: -0.04em; font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0; }
+  .sec-head h2 em { font-style: italic; font-weight: 500; color: var(--lime); }
+  .sec-head p { margin: 0; font-size: 15px; line-height: 1.62; color: #BEB7A9; }
+
+  /* ---------- chapters ---------- */
+  .chap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(242px, 1fr)); gap: 14px; }
+  .chap {
+    position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 176px;
+    padding: 20px 20px 17px; border-radius: 24px; text-align: left; cursor: pointer;
+    background: rgba(243, 239, 230, 0.045); border: 1px solid var(--line); color: var(--cream);
+    font-family: var(--sans);
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  }
+  .chap:hover { transform: translateY(-4px); border-color: rgba(216, 243, 107, 0.42); background: rgba(243, 239, 230, 0.07); }
+  .chap.active { border-color: var(--lime); background: linear-gradient(160deg, rgba(216, 243, 107, 0.14), rgba(243, 239, 230, 0.035) 62%); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32); }
+  .chap-top { display: flex; align-items: center; gap: 9px; }
+  .chap-num { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--lime); }
+  .chap-sw { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(243, 239, 230, 0.4); flex: none; }
+  .chap-time { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chap-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange); }
+  .chap h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 23px; line-height: 1.07; letter-spacing: -0.03em; font-variation-settings: 'opsz' 72, 'SOFT' 0, 'WONK' 0; }
+  .chap p { margin: 0; font-size: 13px; line-height: 1.56; color: #BDB6A8; }
+  .chap-jump { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243, 239, 230, 0.52); }
+  .chap-jump svg { width: 12px; height: 12px; }
+  .chap.active .chap-jump { color: var(--lime); }
+
+  /* ---------- script ---------- */
+  .script-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(262px, 1fr)); gap: 14px; }
+  .sc-card { padding: 20px 20px 14px; border-radius: 24px; background: rgba(243, 239, 230, 0.045); border: 1px solid var(--line); }
+  .sc-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange); }
+  .sc-head b { margin-left: auto; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+  .sc-line { display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 9px 0; border-top: 1px dashed rgba(243, 239, 230, 0.11); }
+  .sc-line:first-of-type { border-top: 0; }
+  .sc-line time { padding-top: 4px; font-size: 11px; font-weight: 700; color: var(--lime); font-variant-numeric: tabular-nums; }
+  .sc-line p { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.32; letter-spacing: -0.015em; color: #F2EDE2; }
+
+  /* ---------- craft ---------- */
+  .craft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .craft { padding: 22px 22px 20px; border-radius: 24px; background: rgba(243, 239, 230, 0.045); border: 1px solid var(--line); }
+  .craft .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 15px; background: rgba(216, 243, 107, 0.12); color: var(--lime); }
+  .craft:nth-child(2n) .ico { background: rgba(255, 90, 42, 0.14); color: var(--orange); }
+  .craft .ico svg { width: 22px; height: 22px; }
+  .craft h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 23px; line-height: 1.08; letter-spacing: -0.03em; }
+  .craft p { margin: 0; font-size: 13.5px; line-height: 1.66; color: #BEB7A9; }
+
+  /* ---------- footer ---------- */
+  footer { max-width: 1180px; margin: 0 auto; padding: 6px clamp(16px, 4vw, 48px) 46px; }
+  .foot-card {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 28px;
+    border-radius: 28px; border: 1px solid rgba(243, 239, 230, 0.14);
+    background: linear-gradient(135deg, rgba(216, 243, 107, 0.15), rgba(255, 90, 42, 0.12));
+  }
+  .foot-card h2 { margin: 0 0 7px; font-family: var(--serif); font-weight: 600; font-size: clamp(27px, 3.1vw, 40px); line-height: 1; letter-spacing: -0.038em; font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0; }
+  .foot-card h2 em { font-style: italic; font-weight: 500; color: var(--lime); }
+  .foot-card p { margin: 0; max-width: 46ch; font-size: 13px; line-height: 1.58; color: #D2CBBD; }
+  .foot-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 760px) { .foot-actions { margin-left: 0; } }
+  .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; margin-top: 20px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .fine a { color: #D8D2C6; text-decoration: none; border-bottom: 1px solid rgba(216, 210, 198, 0.3); }
+  .fine a:hover { border-color: var(--lime); color: var(--lime); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-spark" viewBox="0 0 24 24"><path d="M12 1.4c.72 5.95 4.65 9.88 10.6 10.6-5.95.72-9.88 4.65-10.6 10.6-.72-5.95-4.65-9.88-10.6-10.6C7.35 11.28 11.28 7.35 12 1.4Z" fill="currentColor"/></symbol>
+    <symbol id="g-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
+    <symbol id="g-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20.5h16"/></g></symbol>
+    <symbol id="g-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3.2"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="m4 17 5-4.6 4.2 3.8 2.6-2.3L20 17.4"/></g></symbol>
+    <symbol id="g-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10.5v3"/></g></symbol>
+    <symbol id="g-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></g></symbol>
+    <symbol id="g-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+    <symbol id="g-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7.5 5v14M16.5 5v14M3 9.6h4.5M3 14.4h4.5M16.5 9.6H21M16.5 14.4H21"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <i class="orb orb-a"></i><i class="orb orb-b"></i><i class="grid-dots"></i>
+</div>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Kora home">
+    <span class="mark"><svg><use href="#g-spark"/></svg><i></i></span>
+    <span class="word">kora<b>.</b></span>
+  </a>
+  <div class="bar-right">
+    <span class="bar-tag">30-second promo film</span>
+    <a class="btn btn-lime btn-sm" href="kora-promo-30s.mp4" download><svg><use href="#g-download"/></svg>Download MP4</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="player-col" id="playerCol">
+      <div class="player-wrap">
+        <i class="halo"></i>
+        <i class="ring ring-a"></i>
+        <i class="ring ring-b"></i>
+        <span class="spark sp-a" aria-hidden="true">✦</span>
+        <span class="spark sp-b" aria-hidden="true">✦</span>
+        <div class="phone-frame">
+          <video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="kora-promo-30s.mp4">
+            <track kind="captions" src="kora-promo-30s.vtt" srclang="en" label="English">
+            <p>Your browser cannot play this video. <a href="kora-promo-30s.mp4">Download the MP4</a>.</p>
+          </video>
+          <button class="bigplay" id="bigplay" type="button" aria-label="Play the film with sound">
+            <span class="bigplay-icon"><svg><use href="#g-play"/></svg></span>
+            <span class="bigplay-label" id="bigplayLabel">Play with sound</span>
+          </button>
+        </div>
+      </div>
+      <div class="now">
+        <span class="now-dot"></span>
+        <span class="now-chapter" id="nowChapter">Ready to play</span>
+        <span class="now-time" id="nowTime">00:00 / 00:30</span>
+        <i class="now-bar"><b id="nowFill"></b></i>
+      </div>
+    </div>
+
+    <div class="copy">
+      <div class="eyebrow"><svg><use href="#g-spark"/></svg>30-second promo film</div>
+      <h1>Say it. See it.<br> <em>Share it.</em></h1>
+      <p class="lede">One sentence becomes a <b>live website</b>. Ask for changes in plain words. Share the page with one link, or send the chat as a card. Four free AI sources keep the chat going — with no account and no setup.</p>
+      <ul class="chips">
+        <li><i></i>30.0 seconds</li>
+        <li><i></i>1080 × 1920 vertical</li>
+        <li><i></i>30 fps</li>
+        <li><i></i>Voiceover + original music</li>
+      </ul>
+      <div class="actions">
+        <button class="btn btn-lime" id="playBtn" type="button"><svg><use href="#g-play"/></svg>Play the film</button>
+        <a class="btn btn-ghost" href="kora-promo-30s.mp4" download><svg><use href="#g-download"/></svg>Download MP4</a>
+      </div>
+      <p class="hint">Made for Reels, Shorts, TikTok and the Orion Store. Turn the sound on.</p>
+    </div>
+  </section>
+
+  <!-- ============================ STATS ============================ -->
+  <section class="stats" aria-label="Film facts">
+    <div class="stat"><b>30.0 s</b><span>Run time</span></div>
+    <div class="stat"><b>1080 × 1920</b><span>Vertical 9:16</span></div>
+    <div class="stat"><b>30 fps</b><span>H.264 + AAC</span></div>
+    <div class="stat"><b>−14 LUFS</b><span>Mastered audio</span></div>
+  </section>
+
+  <!-- ============================ CHAPTERS ============================ -->
+  <section class="block" id="chapters">
+    <div class="sec-head">
+      <div class="eyebrow"><svg><use href="#g-film"/></svg>The 30-second story</div>
+      <h2>Seven beats, <em>one idea.</em></h2>
+      <p>Tap any chapter to jump straight to that moment in the film. The player follows along as it plays.</p>
+    </div>
+    <div class="chap-grid" id="chapGrid"></div>
+  </section>
+
+  <!-- ============================ SCRIPT ============================ -->
+  <section class="block" id="script">
+    <div class="sec-head">
+      <div class="eyebrow"><svg><use href="#g-wave"/></svg>Voiceover</div>
+      <h2>The script, <em>line by line.</em></h2>
+      <p>One neural voice, shaped phrase by phrase and timed to the beat of the film.</p>
+    </div>
+    <div class="script-grid" id="scriptGrid"></div>
+  </section>
+
+  <!-- ============================ CRAFT ============================ -->
+  <section class="block" id="craft">
+    <div class="sec-head">
+      <div class="eyebrow"><svg><use href="#g-sliders"/></svg>How it was made</div>
+      <h2>Voice, music, mix — <em>built from scratch.</em></h2>
+      <p>Every frame is code. Every sound is generated for this film.</p>
+    </div>
+    <div class="craft-grid">
+      <div class="craft">
+        <span class="ico"><svg><use href="#g-wave"/></svg></span>
+        <h3>One voice, shaped phrase by phrase.</h3>
+        <p>Microsoft Edge neural voice <b>en-US-AvaMultilingualNeural</b>. Sixteen short phrases, each placed on its own beat: the hook, the demo, the turn and the closing line. Cleaned, lifted for clarity and gently compressed.</p>
+      </div>
+      <div class="craft">
+        <span class="ico"><svg><use href="#g-note"/></svg></span>
+        <h3>An original track, synthesized from zero.</h3>
+        <p>120 BPM in D major. Warm pad, electric piano, plucked arpeggio, bass, drums and risers. Every sound effect lands on an action: typing ticks, taps, the theme sweep, the copy chime and the failover ping. No stock or licensed music.</p>
+      </div>
+      <div class="craft">
+        <span class="ico"><svg><use href="#g-sliders"/></svg></span>
+        <h3>Mixed for small speakers.</h3>
+        <p>Narration rides over the music with sidechain ducking, so every word stays clear on a phone. A two-pass EBU R128 master lands at <b>−14 LUFS</b> with a <b>−1.2 dBTP</b> ceiling in 48 kHz stereo. The encoded AAC audio peaks at −0.8 dBFS.</p>
+      </div>
+      <div class="craft">
+        <span class="ico"><svg><use href="#g-film"/></svg></span>
+        <h3>Nine hundred frames, one clean file.</h3>
+        <p>Every frame is rendered from HTML, CSS and JavaScript. The MP4 is H.264 High at 30 fps (BT.709, CRF 16) with AAC stereo audio and a fast-start header. The poster is the end card at 0:29.1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer>
+    <div class="foot-card">
+      <div>
+        <h2>Open Kora — <em>it’s free.</em></h2>
+        <p>Say it. See it. Share it. No account, no setup, no trackers. Chats stay on your device.</p>
+      </div>
+      <div class="foot-actions">
+        <a class="btn btn-lime" href="kora-promo-30s.mp4" download><svg><use href="#g-download"/></svg>Download MP4</a>
+        <a class="btn btn-ghost" href="poster.jpg" target="_blank" rel="noopener"><svg><use href="#g-image"/></svg>Open poster</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>Kora promo kit · <a href="kora-promo-30s.mp4" download>kora-promo-30s.mp4</a> · <a href="kora-promo-30s.srt" download>captions (.srt)</a> · <a href="poster.jpg" target="_blank" rel="noopener">poster.jpg</a> · <a href="README.md" target="_blank" rel="noopener">README</a></span>
+      <span>30 s · 1080 × 1920 · 30 fps · voiceover + original music</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const CHAPTERS = [
+    { t: 0,  range: '0:00 – 0:04', tag: 'Hook', title: 'All it takes is one sentence.', sw: '#F3EFE6',
+      desc: 'Type “idk make a website” and watch a simple idea start to move.', script: [
+        ['0:00.4', 'What if you could build a website,'], ['0:02.0', 'just by asking?'] ] },
+    { t: 4,  range: '0:04 – 0:10', tag: 'Agent mode', title: 'Watch it appear.', sw: '#8A8478',
+      desc: 'Kora builds the “Daily Wins” page live in the phone, then adds a task and checks it off.', script: [
+        ['0:04.3', 'Meet Kora.'], ['0:05.2', 'Free AI that turns plain words into a real, live website.'] ] },
+    { t: 10, range: '0:10 – 0:14', tag: 'Follow-up', title: 'Change it in plain words.', sw: '#FFD24A',
+      desc: 'Ask for a new heading and a pale yellow background. The page repaints itself.', script: [
+        ['0:10.2', 'Change your mind?'], ['0:11.3', 'Just say so.'], ['0:12.4', 'Watch it update.'] ] },
+    { t: 14, range: '0:14 – 0:18', tag: 'Starters', title: 'Any idea. One tap.', sw: '#D8F36B',
+      desc: 'Portfolio, quiz, budget, cafe page. Tap a starter, answer a quiz, watch the score jump.', script: [
+        ['0:14.1', 'Portfolio. Quiz. Budget.'], ['0:16.6', 'One tap to start.'] ] },
+    { t: 18, range: '0:18 – 0:22', tag: 'Share', title: 'Share the page. Or the chat.', sw: '#FF5A2A',
+      desc: 'One public link for the built page. A PNG card, a text transcript or the share sheet for the chat.', script: [
+        ['0:18.1', 'Then share the page with one link,'], ['0:20.2', 'or send the chat as a card.'] ] },
+    { t: 22, range: '0:22 – 0:26', tag: 'Free AI pool', title: 'Free AI that keeps going.', sw: '#1B8A52',
+      desc: 'Kilo hits a rate limit. The hub switches to OVHcloud without a pause. No account. No setup.', script: [
+        ['0:22.1', 'Four free AI sources.'], ['0:23.8', 'One gets busy? Kora switches.'] ] },
+    { t: 26, range: '0:26 – 0:30', tag: 'Brand', title: 'Say it. See it. Share it.', sw: '#F6F0E4',
+      desc: 'Kora, free and ready. Open it and make something.', script: [
+        ['0:26.2', 'Kora.'], ['0:26.9', 'Say it. See it.'], ['0:28.3', 'Share it.'] ] }
+  ];
+
+  const film = document.getElementById('film');
+  const bigplay = document.getElementById('bigplay');
+  const bigplayLabel = document.getElementById('bigplayLabel');
+  const playBtn = document.getElementById('playBtn');
+  const chapGrid = document.getElementById('chapGrid');
+  const scriptGrid = document.getElementById('scriptGrid');
+  const nowChapter = document.getElementById('nowChapter');
+  const nowTime = document.getElementById('nowTime');
+  const nowFill = document.getElementById('nowFill');
+  const playerCol = document.getElementById('playerCol');
+  const DUR = 30;
+  let hasPlayed = false;
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const clock = (s) => `${pad2(Math.floor(s / 60))}:${pad2(Math.floor(s % 60))}`;
+  const chapterAt = (t) => {
+    let idx = 0;
+    for (let i = 0; i < CHAPTERS.length; i++) if (t + 0.001 >= CHAPTERS[i].t) idx = i;
+    return idx;
+  };
+
+  /* ---------- chapter cards ---------- */
+  CHAPTERS.forEach((ch, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'chap';
+    card.setAttribute('aria-label', `Play chapter ${i + 1}: ${ch.tag} — ${ch.title}`);
+    card.innerHTML =
+      `<span class="chap-top"><span class="chap-num">${pad2(i + 1)}</span>` +
+      `<span class="chap-sw" style="background:${ch.sw}"></span>` +
+      `<span class="chap-time">${ch.range}</span></span>` +
+      `<span class="chap-tag">${ch.tag}</span>` +
+      `<h3>${ch.title}</h3>` +
+      `<p>${ch.desc}</p>` +
+      `<span class="chap-jump"><svg><use href="#g-play"/></svg><span class="chap-jump-text">Play chapter</span></span>`;
+    card.addEventListener('click', () => {
+      playerCol.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      playFrom(ch.t);
+    });
+    chapGrid.appendChild(card);
+  });
+  const cards = Array.from(chapGrid.children);
+
+  /* ---------- script cards ---------- */
+  CHAPTERS.forEach((ch, i) => {
+    const card = document.createElement('div');
+    card.className = 'sc-card';
+    card.innerHTML =
+      `<div class="sc-head">${pad2(i + 1)} · ${ch.tag}<b>${ch.range}</b></div>` +
+      ch.script.map(([tm, text]) => `<div class="sc-line"><time>${tm}</time><p>${text}</p></div>`).join('');
+    scriptGrid.appendChild(card);
+  });
+
+  /* ---------- player ---------- */
+  function playFrom(t) {
+    if (typeof t === 'number') film.currentTime = Math.min(Math.max(0, t), DUR - 0.05);
+    film.muted = false;
+    hasPlayed = true;
+    const p = film.play();
+    if (p && p.catch) p.catch(() => {});
+    update();
+  }
+  function showOverlay(label) {
+    bigplayLabel.textContent = label;
+    bigplay.classList.remove('hide');
+  }
+  function hideOverlay() { bigplay.classList.add('hide'); }
+
+  bigplay.addEventListener('click', () => {
+    if (film.ended || film.currentTime >= DUR - 0.25) film.currentTime = 0;
+    playFrom();
+  });
+  playBtn.addEventListener('click', () => {
+    const atEnd = film.ended || film.currentTime >= DUR - 0.25;
+    playerCol.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    playFrom(atEnd ? 0 : undefined);
+  });
+
+  film.addEventListener('play', () => { hasPlayed = true; hideOverlay(); update(); });
+  film.addEventListener('pause', () => update());
+  film.addEventListener('ended', () => { showOverlay('Play again'); hideOverlayIfPlaying(); update(); });
+  film.addEventListener('timeupdate', update);
+  film.addEventListener('seeked', update);
+  film.addEventListener('loadedmetadata', update);
+  film.addEventListener('error', () => {
+    showOverlay('Video unavailable');
+  });
+  function hideOverlayIfPlaying() { if (!film.paused && !film.ended) hideOverlay(); }
+
+  function update() {
+    const t = film.currentTime || 0;
+    const dur = (Number.isFinite(film.duration) && film.duration > 1) ? film.duration : DUR;
+    const idx = chapterAt(Math.min(t, dur - 0.01));
+    const idle = !hasPlayed && t < 0.05;
+    nowChapter.textContent = idle ? 'Ready to play' : `${pad2(idx + 1)} / ${pad2(CHAPTERS.length)} · ${CHAPTERS[idx].tag} — ${CHAPTERS[idx].title}`;
+    nowTime.textContent = `${clock(t)} / ${clock(dur)}`;
+    nowFill.style.width = `${Math.max(0, Math.min(100, (t / dur) * 100))}%`;
+    // the big overlay returns when the film ends or is parked on the last frame
+    if (film.ended || (film.paused && t >= dur - 0.12)) showOverlay('Play again');
+    else if (!film.paused || hasPlayed) hideOverlay();
+    const live = !idle && t > 0.05;
+    cards.forEach((card, i) => {
+      const on = i === idx && live;
+      card.classList.toggle('active', on);
+      const txt = card.querySelector('.chap-jump-text');
+      txt.textContent = on ? (film.paused ? 'Now paused here' : 'Playing now') : 'Play chapter';
+    });
+  }
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kora-dkb3wl.freebuff.site/sitemap.xml

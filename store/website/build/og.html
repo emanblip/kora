@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kora — social share card (1200 × 630)</title>
+<!-- Render this card to assets/og.png with headless Chromium at 1200 × 630, then check it by eye. -->
+<style>
+  @font-face { font-family: 'Fraunces'; src: url('../assets/fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: 'Fraunces'; src: url('../assets/fonts/fraunces-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: 'DM Sans'; src: url('../assets/fonts/dm-sans.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; background: #F3EFE6; color: #1E1C18; font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(30, 28, 24, 0.13) 1.2px, transparent 1.3px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(760px 560px at 76% 48%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(760px 560px at 76% 48%, #000 0%, transparent 72%);
+  }
+  .wash { position: absolute; border-radius: 50%; filter: blur(46px); }
+  .wash-a { width: 430px; height: 430px; top: -110px; right: -80px; background: radial-gradient(circle, rgba(216, 243, 107, 0.62), transparent 66%); }
+  .wash-b { width: 380px; height: 380px; bottom: -130px; left: -100px; background: radial-gradient(circle, rgba(255, 90, 42, 0.30), transparent 66%); }
+  .card {
+    position: relative; height: 100%;
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center; gap: 20px; padding: 50px 56px 50px 70px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; }
+  .mark {
+    position: relative; width: 46px; height: 46px; border-radius: 14px;
+    background: #1E1C18; color: #D8F36B; display: grid; place-items: center; flex: none;
+  }
+  .mark::after { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #FF5A2A; }
+  .mark svg { width: 26px; height: 26px; }
+  .word { font-family: 'Fraunces', serif; font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: -0.04em; font-variation-settings: 'opsz' 40; }
+  .word i { font-style: normal; color: #FF5A2A; }
+  h1 {
+    margin: 24px 0 18px;
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 84px; line-height: 0.95; letter-spacing: -0.045em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+  }
+  h1 em { display: block; font-style: italic; font-weight: 500; color: #D8451A; }
+  .sub { max-width: 30ch; font-size: 19.5px; line-height: 1.5; color: #4B4438; }
+  .chips { display: flex; gap: 10px; margin-top: 26px; }
+  .chips span {
+    display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 17px;
+    border-radius: 999px; background: #FFFDF8; border: 1px solid rgba(30, 28, 24, 0.12);
+    font-size: 15px; font-weight: 700; color: #1E1C18;
+    box-shadow: 0 1px 2px rgba(30, 28, 24, 0.05), 0 10px 24px -16px rgba(30, 28, 24, 0.22);
+  }
+  .chips span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, #1F9D55); flex: none; }
+  .right { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .phone {
+    position: relative; z-index: 1; width: 272px; padding: 8px; border-radius: 40px; background: #16140F;
+    box-shadow: 0 0 0 1px rgba(30, 28, 24, 0.1), 0 40px 70px -32px rgba(30, 28, 24, 0.6), 0 10px 24px -14px rgba(30, 28, 24, 0.32);
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 32px; background: #FFFDF8; }
+  .float {
+    position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+    height: 44px; padding: 0 17px; border-radius: 999px; font-size: 14.5px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 18px 36px -18px rgba(30, 28, 24, 0.5), 0 2px 6px rgba(30, 28, 24, 0.08);
+  }
+  .float svg { width: 15px; height: 15px; flex: none; }
+  .prompt { top: 2px; left: -48px; background: #1E1C18; color: #F3EFE6; }
+  .prompt svg { color: #D8F36B; }
+  .live { bottom: 14px; right: -14px; background: #FFFDF8; border: 1px solid rgba(30, 28, 24, 0.1); color: #1E1C18; }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1F9D55; box-shadow: 0 0 0 4px rgba(31, 157, 85, 0.16); }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <i class="wash wash-a"></i>
+  <i class="wash wash-b"></i>
+  <div class="card">
+    <div class="copy">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.6c.7 5.9 4.6 9.8 10.5 10.4-5.9.7-9.8 4.6-10.5 10.4-.7-5.8-4.6-9.7-10.5-10.4C7.4 11.4 11.3 7.5 12 1.6Z" fill="currentColor"/></svg></span>
+        <span class="word">kora<i>.</i></span>
+      </div>
+      <h1>Every free AI.<em>One calm chat.</em></h1>
+      <p class="sub">Ask for anything — or say “make me a website” and watch a real page appear.</p>
+      <div class="chips">
+        <span style="--c:#1F9D55">4 free sources</span>
+        <span style="--c:#FF5A2A">14 free models</span>
+        <span style="--c:#1E1C18">0 accounts</span>
+      </div>
+    </div>
+    <div class="right">
+      <span class="float prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6c.7 5.9 4.6 9.8 10.5 10.4-5.9.7-9.8 4.6-10.5 10.4-.7-5.8-4.6-9.7-10.5-10.4C7.4 11.4 11.3 7.5 12 1.6Z" fill="currentColor"/></svg>idk make a website</span>
+      <div class="phone"><img src="../assets/img/01-build-a-site.webp" alt=""></div>
+      <span class="float live">4 sources live</span>
+    </div>
+  </div>
+</body>
+</html>

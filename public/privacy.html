@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Privacy — Kora</title>
+  <meta name="description" content="Kora privacy page: no account, no trackers. Chats and keys stay in your browser. Shared pages are stored only when you choose to share them.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#F3EFE6">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg: #F3EFE6; --surface: #FFFDF8; --ink: #23211C; --ink2: #4B463E; --muted: #71695C;
+      --line: rgba(35, 33, 28, 0.14); --orange: #FF5C2B; --lime: #D8F36B;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: min(820px, calc(100% - 32px)); margin: 0 auto; }
+    header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 12px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-size: 18px; }
+    .brand em { color: var(--orange); font-style: normal; }
+    .nav { display: flex; gap: 16px; align-items: center; font-size: 14px; font-weight: 650; color: var(--ink2); }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--ink); }
+    main { padding: 26px 0 40px; }
+    .eyebrow { display: inline-block; padding: 6px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink2); }
+    h1 { margin: 16px 0 10px; font-family: var(--serif); font-weight: 600; font-size: clamp(38px, 6.5vw, 56px); line-height: 1.05; letter-spacing: -0.03em; }
+    h1 em { color: var(--orange); font-style: italic; }
+    .updated { color: var(--muted); font-size: 13px; margin: 0 0 28px; }
+    .summary { background: var(--ink); color: #F4EFE6; border-radius: 22px; padding: 22px 24px; margin-bottom: 26px; }
+    .summary strong { color: var(--lime); display: block; margin-bottom: 6px; font-size: 15px; }
+    .summary p { margin: 0; color: rgba(244, 239, 230, 0.82); font-size: 15px; }
+    article.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 6px 26px 14px; }
+    section { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    section:last-child { border-bottom: 0; }
+    h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 25px; letter-spacing: -0.015em; }
+    p { margin: 0 0 10px; color: var(--ink2); font-size: 15px; }
+    ul { margin: 8px 0 12px; padding-left: 20px; color: var(--ink2); font-size: 15px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--ink); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: #EFE9DD; padding: 1px 5px; border-radius: 5px; }
+    .note { font-size: 13.5px; color: var(--muted); }
+    footer { padding: 24px 0 40px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--ink2); font-weight: 650; text-decoration: none; margin-right: 14px; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 560px) {
+      article.card { padding: 2px 18px 8px; }
+      .nav a:not(.back) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/" aria-label="Kora home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>kora<em>.</em></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/welcome">About</a>
+        <a class="back" href="/">← Open Kora</a>
+      </nav>
+    </header>
+
+    <main>
+      <span class="eyebrow">Privacy, in plain words</span>
+      <h1>Your chats are yours. <em>Full stop.</em></h1>
+      <p class="updated">Last updated: December 23, 2026</p>
+
+      <div class="summary">
+        <strong>The short version</strong>
+        <p>Kora has no accounts, no ads, and no trackers. Chats, settings, and optional free keys stay in your browser. Nothing is stored on the server unless you choose to publish a page link.</p>
+      </div>
+
+      <article class="card">
+        <section>
+          <h2>1. What stays on your device</h2>
+          <p>Kora keeps the following in your browser’s local storage:</p>
+          <ul>
+            <li>Your chat history and any images or text files you attach.</li>
+            <li>Your settings: theme, custom instructions, Agent switch, source order, and selected model.</li>
+            <li>Optional free API keys you choose to save. Keys are never sent to Kora’s server except inside a request you make, and the relay never writes them to disk or logs.</li>
+            <li>Delete tokens for page links you create, so you can remove them later.</li>
+          </ul>
+          <p>We do not use cookies, analytics, fingerprinting, or advertising pixels. Clearing your browser data removes these items. Use <strong>Settings → Export backup</strong> to keep a copy of your chats and settings (keys are not included).</p>
+        </section>
+
+        <section>
+          <h2>2. What happens when you send a message</h2>
+          <p>Kora is a relay. When you send a message, the text and any attached files go from your browser to the Kora server, which forwards them to the free AI source that answers. The server holds the request in memory while it streams the reply, then lets it go. It does not write prompts, replies, or keys to disk, and it does not keep request logs.</p>
+          <p>Each AI source has its own privacy policy. Many free sources <strong>may log prompts</strong> to improve their services. Do not send passwords, private documents, or other sensitive data to free models.</p>
+          <p>If you use the optional OpenAI-compatible API at <code>/v1</code>, requests use keys set by the operator of this Kora instance on the server. They follow the same memory-only relay.</p>
+        </section>
+
+        <section>
+          <h2>3. Images and files</h2>
+          <p>Images and text files you attach are compressed in your browser, stored with that chat on your device, and sent to the model when you ask a question. Vision requests go only to models marked as image-capable. The server does not store the files.</p>
+        </section>
+
+        <section>
+          <h2>4. Request limits</h2>
+          <p>To stop abuse, the server keeps a short-lived count of requests from each network address in memory. It uses that address only for this limit. Kora does not write IP addresses to disk or logs. The count resets when the window ends or the server restarts.</p>
+        </section>
+
+        <section>
+          <h2>5. Shared pages</h2>
+          <p>When you press <strong>Share</strong> on an Agent preview, you choose to make that page public. Kora then stores the page’s HTML on the server under a random link, along with its title, creation time, expiry time, and a hash of the delete token. Anyone with the link can open the page. Do not share pages that contain private information.</p>
+          <p>Shared pages stop working after the time shown when you create the link (30 days by default); expired files are cleaned up automatically. You can delete a link at any time from the preview share panel. After you edit a page, earlier links from this device stay listed under “Other links on this device” in that panel so you can delete them too. The delete token stays in your browser. A small “Made with Kora” badge appears on the page and links to the Kora welcome page.</p>
+          <p>Shared pages are served in a locked-down browser sandbox. Scripts in a shared page cannot read Kora’s stored chats or keys. The model that writes a page can still make mistakes; review the code before you share it.</p>
+        </section>
+
+        <section>
+          <h2>6. Voice input and sharing text to Kora</h2>
+          <p>Voice input uses your browser’s speech service (or the Android wrapper’s speech recognizer). Your browser or device provider may process the audio. Kora does not receive audio recordings. When you share text from another app to Kora, that text opens in a new message draft on your device; you decide whether to send it.</p>
+        </section>
+
+        <section>
+          <h2>7. Children</h2>
+          <p>Kora is a general-purpose tool and is not directed to children under 13. Do not use it to collect personal information from children.</p>
+        </section>
+
+        <section>
+          <h2>8. Changes and contact</h2>
+          <p>If this page changes, the date above changes too. Questions about this Kora instance?</p>
+          <!--contact-start--><p><strong>Contact:</strong> <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p><!--contact-end-->
+          <!--repo-start--><p class="note">You can also open an issue on the <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">public code page</a>.</p><!--repo-end-->
+          <p class="note">Kora is free software under the MIT license. You can read the code and host your own copy.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <span>Kora — free AI chat and website builder. No accounts. No trackers.</span>
+      <span><a href="/">Open app</a><a href="/welcome">About</a><a href="/license">MIT license</a></span>
+    </footer>
+  </div>
+</body>
+</html>
