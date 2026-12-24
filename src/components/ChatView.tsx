@@ -10,6 +10,7 @@ import {
   Coffee,
   Copy,
   FileText,
+  Flag,
   History,
   KeyRound,
   Lightbulb,
@@ -53,6 +54,7 @@ import { AgentBuilding, PreviewCard } from './AgentPreview';
 import { Markdown } from './Markdown';
 import { ProviderMark } from './ProviderMark';
 import { ShareChatDialog } from './ShareChatDialog';
+import { ReportAnswerDialog } from './ReportAnswerDialog';
 
 type PromptCard = {
   icon: LucideIcon;
@@ -132,6 +134,13 @@ const AGENT_PROMPT_CARDS: PromptCard[] = [PORTFOLIO_CARD, CAFE_CARD, QUIZ_CARD, 
 const PLAIN_PROMPT_CARDS: PromptCard[] = [EXPLAIN_CARD, WRITE_CARD, PLAN_CARD, DEBUG_CARD];
 
 const EMPTY_MESSAGES: ChatMessage[] = [];
+
+type ReportTarget = {
+  messageId: string;
+  answer: string;
+  prompt: string;
+  meta?: ChatMessage['meta'];
+};
 
 type ChatViewProps = {
   chat: Chat | null;
@@ -389,7 +398,9 @@ function AssistantMessage({
   routingText,
   selection,
   busy,
+  reported,
   onToast,
+  onReport,
   onRegenerate,
   onUseAutoRetry,
   onGoPool,
@@ -400,7 +411,9 @@ function AssistantMessage({
   routingText: string | null;
   selection: Selection;
   busy: boolean;
+  reported: boolean;
   onToast: (message: string) => void;
+  onReport: () => void;
   onRegenerate: () => void;
   onUseAutoRetry: () => void;
   onGoPool: () => void;
@@ -554,6 +567,16 @@ function AssistantMessage({
                   <RefreshCw size={14} /> Regenerate
                 </button>
               ) : null}
+              <button
+                type="button"
+                className="msg-action"
+                onClick={onReport}
+                disabled={reported}
+                aria-label={reported ? 'Answer reported' : 'Report this answer'}
+                title="Report offensive or harmful content"
+              >
+                <Flag size={14} /> {reported ? 'Reported' : 'Report'}
+              </button>
             </div>
           </div>
         ) : null}
@@ -958,12 +981,20 @@ export function ChatView({
   const [nearBottom, setNearBottom] = useState(true);
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const [shareOpen, setShareOpen] = useState(false);
+  const [reportedIds, setReportedIds] = useState<Set<string>>(() => new Set());
+  const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
 
   const chatId = chat?.id ?? null;
   useEffect(() => {
     setAttachments([]);
     setShareOpen(false);
+    setReportTarget(null);
+    setReportedIds(new Set());
   }, [chatId]);
+
+  const markReported = (id: string) => {
+    setReportedIds((previous) => new Set(previous).add(id));
+  };
 
   const handleHeroSend = (prompt: string) => {
     if (busy || readySources.length === 0) return;
@@ -1145,6 +1176,14 @@ export function ChatView({
                     </div>
                   );
                 }
+                let promptText = '';
+                for (let i = index - 1; i >= 0; i -= 1) {
+                  const earlier = messages[i];
+                  if (earlier.role === 'user') {
+                    promptText = earlier.content;
+                    break;
+                  }
+                }
                 return (
                   <AssistantMessage
                     key={message.id}
@@ -1154,7 +1193,14 @@ export function ChatView({
                     routingText={routingText}
                     selection={selection}
                     busy={busy}
+                    reported={reportedIds.has(message.id)}
                     onToast={onToast}
+                    onReport={() => setReportTarget({
+                      messageId: message.id,
+                      answer: message.content,
+                      prompt: promptText,
+                      meta: message.meta,
+                    })}
                     onRegenerate={onRegenerate}
                     onUseAutoRetry={onUseAutoRetry}
                     onGoPool={onGoPool}
@@ -1191,6 +1237,17 @@ export function ChatView({
 
       {shareOpen && chat && messages.length > 0 ? (
         <ShareChatDialog chat={chat} onClose={() => setShareOpen(false)} onToast={onToast} />
+      ) : null}
+
+      {reportTarget ? (
+        <ReportAnswerDialog
+          answer={reportTarget.answer}
+          prompt={reportTarget.prompt}
+          meta={reportTarget.meta}
+          onClose={() => setReportTarget(null)}
+          onToast={onToast}
+          onReported={() => markReported(reportTarget.messageId)}
+        />
       ) : null}
     </div>
   );

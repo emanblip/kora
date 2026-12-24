@@ -101,6 +101,11 @@
     @keyframes shimmer { to { background-position: -200% 0; } }
     .shine { animation: floaty 5s ease-in-out infinite; }
     @keyframes floaty { 50% { transform: translateY(-5px); } }
+    .share-ref { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 16px 0 0; padding: 13px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); font-size: 14px; color: var(--ink2); }
+    .share-ref[hidden] { display: none; }
+    .share-ref b { color: var(--ink); }
+    .share-ref a { flex: none; font-weight: 750; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .share-ref a:hover { text-decoration: underline; }
 
     section { padding: 56px 0; }
     .section-kicker { display: block; margin-bottom: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); }
@@ -168,6 +173,10 @@
     </header>
 
     <main>
+      <div class="share-ref" id="shareRef" hidden>
+        <span><b>You opened a page made with Kora.</b> Make your own free page in one line.</span>
+        <a href="/">Open Kora →</a>
+      </div>
       <section class="hero" aria-label="Kora introduction">
         <div>
           <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Free AI · No account · No setup</span>
@@ -286,7 +295,7 @@
           <div>
             <span class="section-kicker" style="color:#D8F36B">Private by default</span>
             <h2>Your chats stay on your device.</h2>
-            <p>Kora has no account and no trackers. Chats, settings, and optional free keys live in your browser. We only store a page when you choose to share it.</p>
+            <p>Kora has no account and no trackers. Chats, settings, and optional free keys live in your browser. We store a page only when you choose to share it, and a report only when you send one.</p>
           </div>
           <ul class="privacy-list">
             <li><b>No account, no email</b>Open the site and start talking. Nothing to sign up for.</li>
@@ -312,11 +321,21 @@
         <div class="footer-links">
           <a href="/">Open app</a>
           <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
           <a href="/license">MIT license</a>
           <!--repo-start--><a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">Source code</a><!--repo-end-->
         </div>
       </div>
     </footer>
   </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('ref') !== 'share') return;
+        var banner = document.getElementById('shareRef');
+        if (banner) banner.hidden = false;
+      } catch (error) {}
+    })();
+  </script>
 </body>
 </html>

@@ -24,6 +24,13 @@ import {
   deleteShare,
   renderShareHtml,
 } from './shares.mjs';
+import {
+  ReportError,
+  createAnswerReport,
+  createPageReport,
+} from './reports.mjs';
+import { renderReportErrorPage, renderReportPage } from './report-page.mjs';
+import { escapeHtml } from './html.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -125,6 +132,7 @@ const RATE_LIMITS = {
   chat: { limit: envInt('KORA_RATE_CHAT', 60, 1, 100_000), windowMs: RATE_WINDOW_MS },
   keys: { limit: envInt('KORA_RATE_KEYS', 40, 1, 100_000), windowMs: RATE_WINDOW_MS },
   share: { limit: envInt('KORA_RATE_SHARE', 8, 1, 100_000), windowMs: 60 * 60 * 1000 },
+  report: { limit: envInt('KORA_RATE_REPORT', 20, 1, 100_000), windowMs: 60 * 60 * 1000 },
 };
 const rateBuckets = new Map();
 
@@ -132,7 +140,7 @@ const rateBuckets = new Map();
  * Fixed-window, in-memory request limit per IP. Restarting the server clears
  * it. We keep no IP history on disk and write no IP addresses to logs.
  */
-function allowRequest(bucket, req, res, openai = false) {
+function allowRequest(bucket, req, res, openai = false, html = false) {
   const config = RATE_LIMITS[bucket];
   if (!config) return true;
   const ip = req.ip || req.socket?.remoteAddress || 'unknown';
@@ -161,6 +169,7 @@ function allowRequest(bucket, req, res, openai = false) {
     res.setHeader('Retry-After', String(wait));
     const message = `Too many requests from this network. Try again in ${wait}s.`;
     if (openai) sendOpenAIError(res, 429, message, 'rate_limit_error', 'rate_limited');
+    else if (html) res.status(429).type('html').send(renderPublicPage(renderReportErrorPage(message)));
     else res.status(429).json({ error: message, retryAfter: wait, code: 'rate_limited' });
     return false;
   }
@@ -564,6 +573,23 @@ app.delete('/api/share/:id', (req, res, next) => {
   res.json({ ok: true });
 });
 
+app.post('/api/report', (req, res, next) => {
+  if (allowRequest('report', req, res)) next();
+}, (req, res) => {
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const saved = createAnswerReport({ ...body, appVersion: VERSION });
+    res.status(201).json({ ok: true, ...saved });
+  } catch (err) {
+    if (err instanceof ReportError) {
+      res.status(err.status).json({ error: err.message, code: err.code });
+      return;
+    }
+    console.error('[report] unexpected error:', err?.message || err);
+    res.status(500).json({ error: 'Could not send the report right now. Try again.' });
+  }
+});
+
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Not found.' });
 });
@@ -581,11 +607,6 @@ function renderPublicPage(html) {
   const repoUrl = String(process.env.KORA_REPO_URL || '').trim();
   const safeEmail = /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(email) ? email : '';
   const safeRepo = /^https?:\/\//i.test(repoUrl) ? repoUrl : '';
-  const escapeHtml = (value) => value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 
   let out = html;
   const stripBlock = (name) => {
@@ -609,8 +630,15 @@ function sendPublicHtml(res, fileName) {
   }
 }
 
+function publicOrigin(req) {
+  const host = String(req.get('host') || '');
+  if (!/^[A-Za-z0-9.\-:\[\]]+$/.test(host)) return '';
+  return `${req.protocol}://${host}`;
+}
+
 app.get(['/welcome', '/welcome.html'], (req, res) => sendPublicHtml(res, 'welcome.html'));
 app.get(['/privacy', '/privacy.html'], (req, res) => sendPublicHtml(res, 'privacy.html'));
+app.get(['/terms', '/terms.html'], (req, res) => sendPublicHtml(res, 'terms.html'));
 app.get(['/license', '/LICENSE'], (req, res) => {
   try {
     res.setHeader('Cache-Control', 'no-cache');
@@ -623,6 +651,49 @@ app.get(['/license', '/LICENSE'], (req, res) => {
 // Shared pages run inside a sandboxed iframe with an opaque origin (no
 // allow-same-origin), so page scripts cannot read Kora's stored chats or keys.
 // The CSP header adds a second layer for deployments that keep headers.
+app.get(['/report', '/report/'], (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  const pageId = typeof req.query.page === 'string' ? req.query.page : '';
+  if (!pageId) {
+    res.type('html').send(renderPublicPage(renderReportPage()));
+    return;
+  }
+  const record = getShare(pageId);
+  if (!record) {
+    res.status(404).type('html').send(renderPublicPage(renderReportPage({ notFound: true })));
+    return;
+  }
+  res.type('html').send(renderPublicPage(renderReportPage({ pageId: record.id, title: record.title })));
+});
+
+app.post('/report', (req, res, next) => {
+  if (allowRequest('report', req, res, false, true)) next();
+}, express.urlencoded({ extended: false, limit: '64kb' }), (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const pageId = typeof body.page === 'string' ? body.page : '';
+  const record = getShare(pageId);
+  if (!record) {
+    res.status(404).type('html').send(renderPublicPage(renderReportPage({ notFound: true })));
+    return;
+  }
+  const reason = typeof body.reason === 'string' ? body.reason : '';
+  const details = typeof body.details === 'string' ? body.details : '';
+  try {
+    createPageReport({ pageId: record.id, title: record.title, html: record.html, reason, details, appVersion: VERSION });
+    res.type('html').send(renderPublicPage(renderReportPage({ done: true })));
+  } catch (err) {
+    if (err instanceof ReportError) {
+      res.status(err.status).type('html').send(renderPublicPage(renderReportPage({ pageId: record.id, title: record.title, reason, details, error: err.message })));
+      return;
+    }
+    console.error('[report] unexpected error:', err?.message || err);
+    res.status(500).type('html').send(renderPublicPage(renderReportPage({ pageId: record.id, title: record.title, reason, details, error: 'Could not send the report right now. Try again.' })));
+  }
+});
+
 app.get('/s/:id', (req, res) => {
   const record = getShare(req.params.id);
   if (!record) {
@@ -632,7 +703,7 @@ app.get('/s/:id', (req, res) => {
   res.setHeader('Content-Security-Policy', SHARE_CSP);
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-  res.type('html').send(renderShareHtml(record));
+  res.type('html').send(renderShareHtml(record, { origin: publicOrigin(req) }));
 });
 
 /* ------------------------------------------------------------------ */
@@ -672,7 +743,9 @@ if (isDev) {
       return;
     }
     res.setHeader('Cache-Control', 'no-cache');
-    res.sendFile(path.join(distDir, 'index.html'));
+    // dotfiles: allow keeps the built app working when a parent folder of the
+    // checkout starts with a dot (for example a worktree under .freebuff).
+    res.sendFile(path.join(distDir, 'index.html'), { dotfiles: 'allow' });
   });
 }
 

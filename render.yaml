@@ -1,0 +1,36 @@
+# Render Blueprint for Kora: one public HTTPS web service with a persistent disk.
+# Steps and the choices you must make are in DEPLOY.md.
+#
+# In the Render Dashboard choose New > Blueprint and pick this repository.
+# Render reads this file, builds the app, starts the server and gives it
+# https://<service name>.onrender.com (kora.onrender.com if that name is free).
+
+services:
+  - type: web
+    name: kora
+    runtime: node
+    region: oregon
+    plan: 0.5c-512mb
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      # Keep the Node version fixed. Render's default for new services on
+      # 2026-12-24 is 24.22.1; Kora needs Node 20.19 or newer.
+      - key: NODE_VERSION
+        value: 24.22.1
+      # Shared pages and reports go under this folder. It is the disk mount,
+      # so they survive deploys, restarts and instance moves.
+      - key: KORA_DATA_DIR
+        value: /var/data
+      # Render asks for this value during Blueprint creation. It is shown on
+      # /privacy, /terms, /welcome and /report. Change it later under
+      # Environment if needed. KORA_REPO_URL is optional; add it there.
+      - key: KORA_CONTACT_EMAIL
+        sync: false
+    disk:
+      name: kora-data
+      mountPath: /var/data
+      sizeGB: 1

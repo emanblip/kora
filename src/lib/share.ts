@@ -1,5 +1,7 @@
 /** Client helpers for public Agent page links. */
 
+import publicPages from '../../shared/public-pages.json';
+
 export type ShareRecord = {
   id: string;
   url: string;
@@ -12,6 +14,27 @@ export type ShareRecord = {
 
 const STORAGE_KEY = 'kora.shares.v1';
 const MAX_RECORDS = 30;
+
+/** Version of the Terms for public pages that the server expects. */
+export const SHARE_TERMS_VERSION = publicPages.termsVersion;
+const TERMS_KEY = 'kora.terms.v1';
+
+/** True when this device already accepted the current Terms for public pages. */
+export function hasAcceptedShareTerms(): boolean {
+  try {
+    return localStorage.getItem(TERMS_KEY) === SHARE_TERMS_VERSION;
+  } catch {
+    return false;
+  }
+}
+
+export function acceptShareTerms(): void {
+  try {
+    localStorage.setItem(TERMS_KEY, SHARE_TERMS_VERSION);
+  } catch {
+    // The gate still works for this visit if storage is blocked.
+  }
+}
 
 function hashText(text: string): string {
   // FNV-1a: a short, stable key for finding a saved link on this device.
@@ -101,7 +124,7 @@ export async function createSharePage(html: string, title: string): Promise<Shar
     response = await fetch('/api/share', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ html, title }),
+      body: JSON.stringify({ html, title, acceptTerms: true, termsVersion: SHARE_TERMS_VERSION }),
     });
   } catch {
     throw new Error('Could not reach the relay. Check your connection and try again.');

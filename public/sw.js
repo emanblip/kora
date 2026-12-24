@@ -34,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/v1/') || url.pathname === '/v1') return;
 
   // App pages: network first so updates land fast, cached shell when offline.
-  // Public pages (/welcome, /privacy, /license, /s/<id>) are network only and
+  // Public pages (/welcome, /privacy, /terms, /report, /license, /s/<id>) are network only and
   // must never overwrite the cached app shell.
   if (request.mode === 'navigate') {
     const isAppRoute = url.pathname === '/' || url.pathname === '/index.html'

@@ -12,6 +12,7 @@ import {
   Maximize2,
   RefreshCw,
   Share2,
+  ShieldCheck,
   Trash2,
   X,
 } from 'lucide-react';
@@ -19,10 +20,12 @@ import { copyText, cx } from '../lib/utils';
 import { PREVIEW_SANDBOX, type PreviewArtifact } from '../lib/agent';
 import { saveBlobFile } from '../lib/files';
 import {
+  acceptShareTerms,
   createSharePage,
   deleteSharePage,
   forgetShareRecord,
   getShareRecord,
+  hasAcceptedShareTerms,
   listShareRecords,
   removeShareRecord,
   saveShareRecord,
@@ -110,6 +113,8 @@ export function PreviewCard({ artifact, onToast }: { artifact: PreviewArtifact; 
   const [shareOpen, setShareOpen] = useState(false);
   const [shareBusy, setShareBusy] = useState(false);
   const [shareError, setShareError] = useState<string | null>(null);
+  const [termsGate, setTermsGate] = useState(false);
+  const [termsChecked, setTermsChecked] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [otherShares, setOtherShares] = useState<ShareRecord[]>([]);
   const [otherBusyId, setOtherBusyId] = useState<string | null>(null);
@@ -122,6 +127,8 @@ export function PreviewCard({ artifact, onToast }: { artifact: PreviewArtifact; 
     setShare(existing);
     setShareOpen(false);
     setShareError(null);
+    setTermsGate(false);
+    setTermsChecked(false);
     setLinkCopied(false);
     setOtherShares(listShareRecords().filter((record) => record.id !== existing?.id));
   }, [artifact.html]);
@@ -179,20 +186,12 @@ export function PreviewCard({ artifact, onToast }: { artifact: PreviewArtifact; 
     }
   };
 
-  const openShare = async (copyAfter = false) => {
+  const publishShare = async (copyAfter = false) => {
     if (shareBusyRef.current) return;
-    setShareError(null);
-    const existing = getShareRecord(artifact.html);
-    if (existing) {
-      setShare(existing);
-      setShareOpen(true);
-      setOtherShares(listShareRecords().filter((record) => record.id !== existing.id));
-      if (copyAfter) await copyShareLink(existing);
-      return;
-    }
     shareBusyRef.current = true;
     setShareBusy(true);
     setShareOpen(true);
+    setShareError(null);
     try {
       const record = await createSharePage(artifact.html, artifact.title);
       saveShareRecord(artifact.html, record);
@@ -208,6 +207,38 @@ export function PreviewCard({ artifact, onToast }: { artifact: PreviewArtifact; 
       shareBusyRef.current = false;
       setShareBusy(false);
     }
+  };
+
+  const openShare = async (copyAfter = false) => {
+    if (shareBusyRef.current) return;
+    setShareError(null);
+    const existing = getShareRecord(artifact.html);
+    if (existing) {
+      setTermsGate(false);
+      setShare(existing);
+      setShareOpen(true);
+      setOtherShares(listShareRecords().filter((record) => record.id !== existing.id));
+      if (copyAfter) await copyShareLink(existing);
+      return;
+    }
+    if (!hasAcceptedShareTerms()) {
+      // The gate lives in the preview card, so leave the full-screen stage
+      // first. Otherwise the gate would open behind the stage overlay.
+      setStageOpen(false);
+      setTermsChecked(false);
+      setTermsGate(true);
+      setShareOpen(true);
+      return;
+    }
+    setTermsGate(false);
+    await publishShare(copyAfter);
+  };
+
+  const agreeAndPublish = async (copyAfter = false) => {
+    if (!termsChecked || shareBusyRef.current) return;
+    acceptShareTerms();
+    setTermsGate(false);
+    await publishShare(copyAfter);
   };
 
   const removeShare = async () => {
@@ -299,7 +330,47 @@ export function PreviewCard({ artifact, onToast }: { artifact: PreviewArtifact; 
         </div>
         {shareOpen ? (
           <div className="preview-share" aria-live="polite">
-            {shareBusy && !share ? (
+            {termsGate ? (
+              <div className="preview-terms">
+                <div className="preview-share-head">
+                  <span><ShieldCheck size={13} /> Before you publish</span>
+                  <button
+                    type="button"
+                    className="preview-share-close"
+                    onClick={() => setShareOpen(false)}
+                    aria-label="Close share panel"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+                <p className="preview-share-note preview-terms-text">
+                  A public link shows this page to anyone who has it. Do not share private data or content that breaks the rules.
+                </p>
+                <label className="preview-terms-check">
+                  <input
+                    type="checkbox"
+                    checked={termsChecked}
+                    onChange={(event) => setTermsChecked(event.target.checked)}
+                    disabled={shareBusy}
+                  />
+                  <span>I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms for public pages</a>.</span>
+                </label>
+                <div className="preview-share-actions">
+                  <button
+                    type="button"
+                    className="preview-share-btn preview-share-btn--primary preview-terms-publish"
+                    onClick={() => { void agreeAndPublish(false); }}
+                    disabled={!termsChecked || shareBusy}
+                  >
+                    <Link2 size={13} />
+                    <span>Create public link</span>
+                  </button>
+                  <button type="button" className="preview-share-cancel" onClick={() => setShareOpen(false)}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : shareBusy && !share ? (
               <div className="preview-share-status">
                 <span className="spinner" aria-hidden="true" />
                 <span>Making a public link…</span>
@@ -360,7 +431,7 @@ export function PreviewCard({ artifact, onToast }: { artifact: PreviewArtifact; 
                 <button type="button" onClick={() => { void openShare(false); }}>Try again</button>
               </div>
             ) : null}
-            {otherShares.length > 0 ? (
+            {otherShares.length > 0 && !termsGate ? (
               <div className="preview-share-others">
                 <span className="preview-share-others-title">Other links on this device</span>
                 {otherShares.map((record) => (

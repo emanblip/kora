@@ -13,7 +13,7 @@ Chats, keys and settings stay inside the WebView's local storage, like the brows
 
 ## What you need
 
-1. A public **HTTPS** Kora URL with `/share`, `/s/<id>`, `/api/*` and `/v1/*` routed to the Node server.
+1. A public **HTTPS** Kora URL with `/share`, `/s/<id>`, `/api/*` and `/v1/*` routed to the Node server (see `../DEPLOY.md`).
 2. A release keystore (keep it safe; you need the same key for every update).
 3. JDK 17 and Android SDK 35, or the GitHub Actions workflow in `.github/workflows/android-release.yml`.
 
@@ -89,7 +89,7 @@ Debug builds allow cleartext HTTP only for `127.0.0.1` and `localhost` (`app/src
 
 ## Before you submit
 
-- Host Kora on a stable HTTPS address and set `KORA_URL` to it. The wrapper needs no API keys of its own.
+- Host Kora on a stable HTTPS address (see `../DEPLOY.md`) and set `KORA_URL` to it. The wrapper needs no API keys of its own.
 - Test sign-in-free use, a chat reply, a built page preview, **Share link** (open it in the phone browser), image and text attachment picks, the mic button, the back button, and sharing text from another app into Kora.
 - Test all three file saves: **Export backup** (Settings), **Download HTML** (preview tools) and **Download image** (Share chat). Each should show “saved to Downloads” and appear in the phone's Files app under Downloads. On Android 9 and older, look in `Android/data/app.kora.mobile/files/Download`.
 - Set `KORA_CONTACT_EMAIL` and `KORA_REPO_URL` on the server so the public privacy page has a real contact.

@@ -5,7 +5,7 @@
 //
 // --site  Canonical link, og:url, og:image, twitter:image, JSON-LD url and image,
 //         robots.txt Sitemap line and sitemap.xml <loc>.
-// --app   The four “Open Kora” buttons and the Privacy policy / License links
+// --app   The four “Open Kora” buttons and the Privacy policy / Terms / License links
 //         (every <a> with data-kora-path). Leave it out to keep them unchanged.
 // --root  Folder to edit (default: store/website). Useful for a dry run on a copy.
 import fs from 'node:fs';

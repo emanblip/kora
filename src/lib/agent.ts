@@ -55,10 +55,16 @@ export function stripIncompleteHtml(content: string): string {
   return content.slice(0, Math.min(...starts)).replace(/\n{3,}/g, '\n\n').trim();
 }
 
+export const SAFETY_BASELINE = [
+  'SAFETY BASELINE — applies to every reply:',
+  'Never help create content that sexualizes minors, non-consensual intimate content, or content that harasses, threatens, or hates a person or group. Do not give instructions for dangerous or illegal acts, malware, phishing, or scams. Refuse briefly, and when it is safe, suggest a harmless alternative.',
+  'Never build a website or app for those purposes, even if the user calls it a joke or a test.',
+].join('\n');
+
 export function buildSystemPrompt(customInstructions: string, agentMode: boolean): string {
   const custom = customInstructions.trim().slice(0, 1500);
-  if (!agentMode) return custom;
-  return [custom, AGENT_MODE_PROMPT].filter(Boolean).join('\n\n');
+  if (!agentMode) return [custom, SAFETY_BASELINE].filter(Boolean).join('\n\n');
+  return [custom, SAFETY_BASELINE, AGENT_MODE_PROMPT].filter(Boolean).join('\n\n');
 }
 
 export type PreviewArtifact = {

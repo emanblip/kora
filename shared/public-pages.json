@@ -1,0 +1,16 @@
+{
+  "termsVersion": "2026-12-24",
+  "reasons": [
+    { "id": "sexual", "label": "Sexual content" },
+    { "id": "hate", "label": "Hate or harassment" },
+    { "id": "violence", "label": "Violence or dangerous content" },
+    { "id": "scam", "label": "Scam, spam or deception" },
+    { "id": "private", "label": "Shares private information" },
+    { "id": "other", "label": "Something else" }
+  ],
+  "limits": {
+    "details": 600,
+    "answer": 12000,
+    "prompt": 4000
+  }
+}

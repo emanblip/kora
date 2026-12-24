@@ -45,14 +45,14 @@ node store/website/build/stage.mjs   # check the promo copies, then copy the pub
 Then deploy `deploy.json` (repo root) to the site's `preview` or `production` environment and publish that environment.
 
 - Status: the latest build is deployed to the `preview` environment but **not published**. It was published and checked first, then unpublished because the app buttons need a public Kora URL. Production has not been published.
-- To go live: run `node store/website/build/set-urls.mjs --app <public app URL>`, `node store/website/build/stage.mjs`, deploy to `production` and publish it. The reserved production URL is <https://kora-dkb3wl.freebuff.site/>.
+- To go live: first host Kora at a public HTTPS address (see [`../../DEPLOY.md`](../../DEPLOY.md)), then run `node store/website/build/set-urls.mjs --site https://kora-dkb3wl.freebuff.site --app <public app URL>`, `node store/website/build/stage.mjs`, deploy to `production` and publish it. The reserved production URL is <https://kora-dkb3wl.freebuff.site/>.
 - `deploy.json` at the repo root is the Sites manifest. Only `store/website/dist/` is uploaded; `build/`, this README and `worker.mjs` return 404 on the hosted site.
 - `worker.mjs` answers byte-range requests itself. Freebuff Sites static assets sent the full 14 MB file for a `Range` request, which left the video non-seekable (chapter jumps did nothing). The worker returns `206 Partial Content` with `Content-Range`, `416` for ranges outside the file, and the full file when an `If-Range` validator is stale. Inside the worker the asset response has no `Content-Length`, so a range request reads the asset once to learn its total size (14 MB, well inside the worker memory limit).
 - Share image: `node store/website/build/og-render.mjs 4174 "<chromium executable>"` re-renders `assets/og.png` from `build/og.html` (needs the running local server and Playwright).
 
 ## Before you host it (app links)
 
-The four “Open Kora” buttons (header, hero, Get Kora card, footer) and the footer Privacy policy / License links go to `http://127.0.0.1:3000/` (the local app), because Kora has no public app URL yet. The site URL is already set to the reserved production address. Once Kora is online, one command changes every app link:
+The four “Open Kora” buttons (header, hero, Get Kora card, footer) and the footer Privacy policy / Terms / License links go to `http://127.0.0.1:3000/` (the local app), because Kora has no public app URL yet. Host Kora first with [`../../DEPLOY.md`](../../DEPLOY.md). The site URL is already set to the reserved production address. Once Kora is online, one command changes every app link:
 
 ```bash
 node store/website/build/set-urls.mjs --app https://your-kora.example
@@ -118,7 +118,7 @@ An earlier 37-check headless Chromium suite passed on the local server (`http://
 After the final fixes (metadata set to the production URL, darker example link, overlay `aria-label`, space in the example text, worker `If-Range`), a 22-check suite passed on both the local server and the hosted preview:
 
 - Metadata: `canonical`, `og:url` and JSON-LD `url` are `https://kora-dkb3wl.freebuff.site/`; `og:image`, `twitter:image` and JSON-LD `image` are the absolute `og.png` URL with 1200 × 630; JSON-LD is a free `SoftwareApplication` 1.0.0; apple touch icon and hero WebP preload present; `robots.txt` and `sitemap.xml` use the production URL.
-- Links: four app buttons to `http://127.0.0.1:3000/` with the “(opens in a new tab)” note; two footer legal links; the Android card has the “Signed APK coming soon” chip and no link.
+- Links: four app buttons to `http://127.0.0.1:3000/` with the “(opens in a new tab)” note; three footer legal links; the Android card has the “Signed APK coming soon” chip and no link.
 - Example card: link contrast 5.41:1; text reads “You “Make …”; the link starts the film at 0:10 in view.
 - Layout: no horizontal overflow at 1440, 1024, 390 and 320 px; all six images load as WebP; no console errors or failed requests.
 - Film: overlay label / `aria-label` pairs “Play with sound” / “Play the film with sound”, “Play again” / “Play the film again” after the end, “Video unavailable” / “Video unavailable” when blocked; plays unmuted with controls; chapter 0:18 seeks; the example link seeks; no-JavaScript and reduced-motion views keep content visible and the controls usable.
